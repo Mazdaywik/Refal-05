@@ -230,5 +230,4 @@ Hello, World!
 
 [doc]: https://mazdaywik.github.io/Refal-05
 [r5fw]: https://github.com/Mazdaywik/refal-5-framework
-[Standalone]: https://github.com/butvinm/Refal-05-Standalone
 [compact]: https://github.com/01Time03Skipper02/Refal-05
