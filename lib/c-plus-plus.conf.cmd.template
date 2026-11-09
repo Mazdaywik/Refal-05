@@ -1,4 +1,6 @@
 @echo off
+:::::::::::::::::::::::::: Настройки компилятора Си :::::::::::::::::::::::::::
+
 rem Раскомментируте групппу строчек ниже в зависимости от используемого
 rem компилятора C++
 
@@ -36,7 +38,15 @@ rem одинаковой.
 :: set PATH=%PATH%;C:\Program Files\LLVM\bin
 :: set R05CCOMP=clang -Wall -g
 
-if not "%R05CCOMP%" == "" goto END
-echo C++ compiler is not selected, please edit file c-plus-plus.conf.cmd
-exit 1
-:END
+if "%R05CCOMP%"=="" (
+  echo C++ compiler is not selected, please edit file c-plus-plus.conf.cmd
+  exit 1
+)
+
+::::::::::::::::: Настройки инструментов статического анализа :::::::::::::::::
+
+rem Чтобы отключить статическую проверку, закомментируйте строку
+rem к сооветствующему инструменту
+
+rem Укажите в этой строке путь к установке PVS-Studio
+set R05_PVS_PATH=C:\Program Files (x86)\PVS-Studio

@@ -26,14 +26,56 @@ setlocal
 
   call ..\c-plus-plus.conf.cmd
   set R05PATH=..\lib
+  call :PVS_START_MONITOR
   echo Y|%EXECUTABLE% %OPTIONS% %MODULES% %LIBS% refal05bif refal05rts
   if exist main.exe move main.exe refal05c.exe
   if exist a.exe move a.exe refal05c.exe
   if exist *.obj erase *.obj
   if exist *.tds erase *.tds
 
-  move refal05c.exe ..\bin >NUL
+  if exist refal05c.exe (
+    move refal05c.exe ..\bin >NUL
+  ) else (
+    copy NUL fail.txt
+  )
 
   md cfiles 2>NUL
   move *.c cfiles >NUL
+  rem Завершаем мониторинг только после перемещения сгенерированных .c-файлов,
+  rem чтобы избежать их проверки
+  call :PVS_END_MONITOR
+
+  if exist fail.txt (
+    erase fail.txt
+    exit /b 1
+  )
 endlocal
+goto :EOF
+
+
+:PVS_START_MONITOR
+  if exist "%R05_PVS_PATH%\CLMonitor.exe" (
+    "%R05_PVS_PATH%\CLMonitor.exe" monitor
+  )
+goto :EOF
+
+
+:PVS_END_MONITOR
+  if not exist "%R05_PVS_PATH%\CLMonitor.exe" goto :EOF
+  "%R05_PVS_PATH%\CLMonitor.exe" analyze ^
+    -c settings\pvsconfig.pvsconfig ^
+    --settings settings\pvssettings.xml ^
+    -l report.plog
+
+  "%R05_PVS_PATH%\PlogConverter.exe" ^
+    --settings settings\pvssettings.xml ^
+    report.plog -t txt -w
+  if errorlevel 1 (
+    type report.plog.txt
+    copy NUL fail.txt
+  ) else (
+    erase report.plog.txt
+  )
+
+  erase report.plog report.dpn
+goto :EOF

@@ -9,6 +9,6 @@ else
   STABLE=stable
 fi
 
-( cd src && ./makeself.sh $STABLE )
-( cd src && ./makeself.sh )
+( cd src && ./makeself.sh $STABLE ) || exit 1
+( cd src && ./makeself.sh ) || exit 1
 ( cd autotests && ./run.sh )

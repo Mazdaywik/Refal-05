@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ApplicationSettings xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <!--
+    Присуствуют только опции, описанные в https://pvs-studio.ru/ru/docs/manual/6653
+
+    Остальные или подтягиваются из %APPDATA%\PVS-Studio\settings.xml, или имеют
+    приемлемые значения по умолчанию.
+  -->
+  <FileMasks>
+    <string>*.tlh</string>
+    <string>*.tli</string>
+  </FileMasks>
+  <DisableDetectableErrors>V001 V051 V3031 V3059 V3163 V3164 </DisableDetectableErrors>
+  <RemoveIntermediateFiles>true</RemoveIntermediateFiles>
+  <ReportDisabledRules>false</ReportDisabledRules>
+  <IncrementalAnalysis>false</IncrementalAnalysis>
+  <DisableTemplateInstantiationCpp>false</DisableTemplateInstantiationCpp>
+  <SecurityRelatedIssues>false</SecurityRelatedIssues>
+  <IntermodularAnalysisCpp>false</IntermodularAnalysisCpp>
+  <Disable64BitAnalysis>true</Disable64BitAnalysis>
+  <DisableGAAnalysis>false</DisableGAAnalysis>
+  <DisableOPAnalysis>false</DisableOPAnalysis>
+  <DisableOPAnalysisCs>false</DisableOPAnalysisCs>
+  <DisableCSAnalysis>true</DisableCSAnalysis>
+  <DisableMISRAAnalysis>true</DisableMISRAAnalysis>
+  <DisableAUTOSARAnalysis>true</DisableAUTOSARAnalysis>
+  <DisableOWASPAnalysis>true</DisableOWASPAnalysis>
+  <AutoSettingsImport>false</AutoSettingsImport>
+  <NoNoise>false</NoNoise>
+  <Preprocessor>VisualCPP</Preprocessor>
+  <TypesForNonLargeArrays />
+  <SourceTreeRoot />
+  <UseSolutionDirAsSourceTreeRoot>false</UseSolutionDirAsSourceTreeRoot>
+  <DisplayCWE>false</DisplayCWE>
+  <DisplaySAST>true</DisplaySAST>
+  <IncrementalDepthLevel>Show_Level1_and_Level2</IncrementalDepthLevel>
+  <MisraCVersion>MISRA_C_2012</MisraCVersion>
+  <MisraCppVersion>MISRA_Cpp_2008</MisraCppVersion>
+  <UseOldCppParser>false</UseOldCppParser>
+  <SafeTypes />
+  <SaveAfterEachMarkAsFalseAlarm>true</SaveAfterEachMarkAsFalseAlarm>
+  <AnalysisTimeout>After_10_minutes</AnalysisTimeout>
+  <IncrementalAnalysisTimeout>After_2_minutes</IncrementalAnalysisTimeout>
+  <ThreadCount>3</ThreadCount>
+</ApplicationSettings>

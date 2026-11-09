@@ -583,6 +583,8 @@ RASL’а.
 * Приняты жёсткие стандарты оформления кода, см. [приложение А][A].
 * Почти всё задокументировано (только реализация метафункций в [четвёртой
   части][4] оставлена на самостоятельное изучение читателем).
+* Скрипты сборки вызывают средства статического анализа, в актуальной версии
+  это [PVS-Studio][PVS]. Компилятор собирается с нулём предупреждений.
 
 
 ### Переносимость
@@ -619,3 +621,4 @@ Makefile’ов. А описать скрипт самоприменения `m
 [i40]: https://github.com/Mazdaywik/Refal-05/issues/40
 [BCC551]: http://altd.embarcadero.com/download/bcppbuilder/freecommandLinetools.exe
 [A]: A-style-guide.md
+[PVS]: https://pvs-studio.com/pvs-studio/?utm_source=website&utm_medium=github&utm_campaign=open_source
