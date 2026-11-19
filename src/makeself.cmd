@@ -69,13 +69,14 @@ goto :EOF
 
   "%R05_PVS_PATH%\PlogConverter.exe" ^
     --settings settings\pvssettings.xml ^
-    report.plog -t txt -w
+    report.plog -t json
+  "%R05_PVS_PATH%\HtmlGenerator.exe" ^
+    --noHelpMessages ^
+    -a "GA:1,2,3;OP:1,2,3" ^
+    report.plog.json -t errorfile -w
   if errorlevel 1 (
-    type report.plog.txt
     copy NUL fail.txt
-  ) else (
-    erase report.plog.txt
   )
 
-  erase report.plog report.dpn
+  erase report.plog report.dpn report.plog.json
 goto :EOF
