@@ -2,7 +2,7 @@
 $EXTERN MapAccum, Map, Unique;
 
 *$FROM R5FW-Parser
-$EXTERN Parse, Scan;
+$EXTERN R5FW-Parse, R5FW-Scan;
 
 
 CheckAST {
@@ -242,7 +242,7 @@ $ENTRY parser_ExtractReferences-Term {
 */
 $ENTRY Parse-File {
   e.SourceFile
-    , <CheckAST <Parse <Scan e.SourceFile>>>
+    , <CheckAST <R5FW-Parse <R5FW-Scan e.SourceFile>>>
     : {
         Success e.PreparedAST = Success e.PreparedAST;
 
