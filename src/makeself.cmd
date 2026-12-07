@@ -24,7 +24,7 @@ setlocal
 
   if {%2}=={and_stop} goto :EOF
 
-  call ..\c-plus-plus.conf.cmd
+  call ..\develop.conf.cmd
   set R05PATH=..\lib
   call :PVS_START_MONITOR
   echo Y|%EXECUTABLE% %OPTIONS% %MODULES% %LIBS% refal05bif refal05rts

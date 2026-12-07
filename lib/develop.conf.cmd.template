@@ -39,7 +39,7 @@ rem одинаковой.
 :: set R05CCOMP=clang -Wall -g
 
 if "%R05CCOMP%"=="" (
-  echo C++ compiler is not selected, please edit file c-plus-plus.conf.cmd
+  echo C++ compiler is not selected, please edit file develop.conf.cmd
   exit 1
 )
 

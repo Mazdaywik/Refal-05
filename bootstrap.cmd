@@ -5,8 +5,8 @@ if {%1}=={lambda} (
 ) else (
   set STABLE=stable
 )
-if not exist c-plus-plus.conf.cmd (
-  copy lib\c-plus-plus.conf.cmd.template c-plus-plus.conf.cmd
+if not exist develop.conf.cmd (
+  copy lib\develop.conf.cmd.template develop.conf.cmd
 )
 cd src
 call makeself.cmd %STABLE% || exit /b 1

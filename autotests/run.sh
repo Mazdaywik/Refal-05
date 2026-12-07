@@ -71,7 +71,7 @@ run_test() {
   run_test_aux$SUFFIX "$1"
 }
 
-source ../c-plus-plus.conf.sh
+source ../develop.conf.sh
 
 if [ -z "$1" ]; then
   while read s; do

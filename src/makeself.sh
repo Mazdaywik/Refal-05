@@ -32,7 +32,7 @@
     EXECUTABLE="pvs-studio-analyzer trace -- $EXECUTABLE"
   fi
 
-  source ../c-plus-plus.conf.sh
+  source ../develop.conf.sh
   export R05CFLAGS="-orefal05c $R05CFLAGS"
   export R05PATH=../lib
   echo Y | ${EXECUTABLE} ${OPTIONS} ${MODULES} ${LIBS} refal05bif refal05rts

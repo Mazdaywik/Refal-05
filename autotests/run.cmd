@@ -5,7 +5,7 @@ exit /b
 
 :MAIN
 setlocal
-  call ..\c-plus-plus.conf.cmd
+  call ..\develop.conf.cmd
   if {%1}=={} (
     for %%s in (*.ref) do (
       echo %%~s>filename.tmp

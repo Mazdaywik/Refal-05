@@ -1,6 +1,6 @@
 #!/bin/bash
-if [ ! -e c-plus-plus.conf.sh ]; then
-  cp lib/c-plus-plus.conf.sh.template c-plus-plus.conf.sh
+if [ ! -e develop.conf.sh ]; then
+  cp lib/develop.conf.sh.template develop.conf.sh
 fi
 
 if [ "$1" == "lambda" ]; then
