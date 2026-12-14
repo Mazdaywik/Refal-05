@@ -2414,7 +2414,7 @@ NULL`, возвращает `evar[1]->next`.
 При передаче в функцию несуществующего файла получим следующие шаги
 (предполагаем, что файл `check.yjq.yjq.yjq` тоже не существует):
 
-    <TestFile ('check.yjq.yjq') <TestFile$1 <ExistFile 'chech.yjq.yjq.yjq>>>
+    <TestFile ('check.yjq.yjq') <TestFile$1 <ExistFile 'check.yjq.yjq.yjq>>>
     <TestFile ('check.yjq.yjq') <TestFile$1 False>>
     <TestFile ('check.yjq.yjq') <TestFile$2 <ExistFile 'check.yjq.yjq'>>>
     <TestFile ('check.yjq.yjq') <TestFile$2 False>>
