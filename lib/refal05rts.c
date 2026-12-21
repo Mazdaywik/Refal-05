@@ -1205,6 +1205,7 @@ static int is_ident_name(const char *name) {
     && (
       in_range('a', *name, 'z') || in_range('A', *name, 'Z')
       || in_range('0', *name, '9') || *name == '_' || *name == '-'
+      || *name == '$'
     )
   ) {
     ++name;
