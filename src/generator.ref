@@ -119,7 +119,7 @@ GenBody {
 }
 
 GenBody-Aux {
-  (s.MaxStack s.NCondFunctions s.LastPattern) e.Commands
+  (s.MaxStack s.NCondFunctions s.LastPattern s.WithConditions) e.Commands
     = (s.MaxStack s.NCondFunctions)
       <SkipIndentAccum
         <MapAccum
@@ -128,7 +128,9 @@ GenBody-Aux {
           <WrapSwitchIfNeed
             s.NCondFunctions
             (CmdInitHole0 0)
-            <BeautifySentences e.Commands <AddFailCommand s.LastPattern>>
+            <BeautifySentences
+              e.Commands <AddFailCommand s.LastPattern s.WithConditions 0>
+            >
           >
         >
       >;
@@ -219,8 +221,14 @@ AddFailCommand {
     e.X = ...;, в конце не генерится вызов
     r05_recognition_impossible()
   */
-  EXPattern = /* пусто */;
-  RegularPattern = (CmdReturnRecognitionImpossible);
+  EXPattern s.WithConditions s.StartStack = /* пусто */;
+
+  RegularPattern NoConditions s.StartStack
+    = (CmdReturnRecognitionImpossible);
+
+  RegularPattern WithConditions s.StartStack
+    = (CmdRestorePAE s.StartStack)
+      (CmdReturnRecognitionImpossible);
 }
 
 Max {
@@ -421,6 +429,16 @@ CmdRestoreContext {
     = (e.Indent 'r05_pop_context(p, ' <Symb s.ContextSize> ');');
 }
 
+CmdRestorePAE {
+  (e.Indent) s.StartStack
+    = (
+        e.Indent
+        'r05_set_primary_active_expression('
+        <Elem s.StartStack> ', ' <Elem <+ s.StartStack 2>>
+        ');'
+      );
+}
+
 CmdReturnRecognitionImpossible {
   (e.Indent) = () (e.Indent 'r05_recognition_impossible();');
 }
@@ -469,28 +487,30 @@ CompileBody {
   s.StartStack s.NCondFunctions (e.Context) e.Sentences
     = <MapAccum
         (generator_CompileSentence s.StartStack e.Context)
-        (s.StartStack s.NCondFunctions RegularPattern)
+        (s.StartStack s.NCondFunctions RegularPattern NoConditions)
         e.Sentences
       >;
 }
 
 $ENTRY generator_CompileSentence {
   s.StartStack e.Context
-  (s.MaxStack s.NCondFunctions s.LastPattern)
+  (s.MaxStack s.NCondFunctions s.LastPattern s.WithConditions)
   ((e.Pattern) e.SentenceTail)
 
     , <GenPattern s.StartStack (e.Context) e.Pattern>
     : s.PatStack (e.PatternVars) (e.PatternCommands)
 
     , <CompileSentenceTail
-        s.PatStack s.NCondFunctions (e.PatternVars) e.SentenceTail
+        s.PatStack s.NCondFunctions (e.PatternVars) s.WithConditions
+        e.SentenceTail
       >
-    : s.Stack s.NewNCondFunctions e.TailCommands
+    : s.Stack s.NewNCondFunctions s.NewWithConditions e.TailCommands
 
     = (
         <Max s.MaxStack s.Stack>
         s.NewNCondFunctions
         <CompileSentence-PatternType e.PatternCommands>
+        s.NewWithConditions
       )
       <WrapSentence
         (e.PatternVars) (e.Pattern) e.PatternCommands (e.TailCommands)
@@ -521,17 +541,17 @@ AddStopProfileELoop {
 }
 
 CompileSentenceTail {
-  s.PatStack s.NCondFunctions (e.PatternVars)
+  s.PatStack s.NCondFunctions (e.PatternVars) s.WithConditions
   RETURN (e.Result)
     , <GenResult s.PatStack (e.PatternVars) e.Result> : s.Stack e.ResultCommands
-    = s.Stack s.NCondFunctions
+    = s.Stack s.NCondFunctions s.WithConditions
       (CmdEmptyResult)
       e.ResultCommands
       (CmdSpliceFromFreeList 0)
       (CmdSpliceToFreeList 0 2)
       (CmdReturn);
 
-  s.PatStack s.NCondFunctions (e.PatternVars)
+  s.PatStack s.NCondFunctions (e.PatternVars) s.WithConditions
   CALL-BLOCK (e.Result) e.BlockSentences
 
     , <Inc s.NCondFunctions> : s.CondFunction
@@ -546,9 +566,13 @@ CompileSentenceTail {
     , <CompileBody
         s.PatStack <Inc s.NCondFunctions> (e.PatternVars) e.BlockSentences
       >
-    : (s.SentencesStack s.NewNCondFunctions s.LastPattern) e.SentencesCommands
+    : (
+        s.SentencesStack s.NewNCondFunctions s.LastPattern
+        s.NestedWithConditions
+      )
+      e.SentencesCommands
 
-    = <Max s.ResStack s.SentencesStack> s.NewNCondFunctions
+    = <Max s.ResStack s.SentencesStack> s.NewNCondFunctions s.WithConditions
       (CmdEmptyResult)
       e.ResultCommands
       (CmdSaveContext s.PatStack)
@@ -557,9 +581,10 @@ CompileSentenceTail {
       (CmdResume s.CondFunction)
       (CmdRestoreContext s.PatStack)
       (CmdInitHole0 s.PatStack)
-      e.SentencesCommands <AddFailCommand s.LastPattern>;
+      e.SentencesCommands
+      <AddFailCommand s.LastPattern s.NestedWithConditions s.PatStack>;
 
-  s.PatStack s.NCondFunctions (e.PatternVars)
+  s.PatStack s.NCondFunctions (e.PatternVars) s.WithConditions
   (Condition (e.CondResult) (e.CondPattern)) e.SentenceTail
 
     , <Inc s.NCondFunctions> : s.CondFunction
@@ -575,11 +600,12 @@ CompileSentenceTail {
     : s.NewPatStack (e.NewPatternVars) (e.PatternCommands)
 
     , <CompileSentenceTail
-        s.NewPatStack <+ s.NCondFunctions 1> (e.NewPatternVars) e.SentenceTail
+        s.NewPatStack <+ s.NCondFunctions 1> (e.NewPatternVars) WithConditions
+        e.SentenceTail
       >
-    : s.Stack s.NewNCondFunctions e.TailCommands
+    : s.Stack s.NewNCondFunctions s.NewWithConditions e.TailCommands
 
-    = <Max s.ResStack s.Stack> s.NewNCondFunctions
+    = <Max s.ResStack s.Stack> s.NewNCondFunctions s.NewWithConditions
       (CmdEmptyResult)
       e.ResultCommands
       (CmdSaveContext s.PatStack)

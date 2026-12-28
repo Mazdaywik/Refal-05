@@ -1169,6 +1169,13 @@ void r05_pop_context(struct r05_node *vars[], size_t nvars) {
   memcpy(vars, s_context.vars + s_context.used, nvars * sizeof(vars[0]));
 }
 
+void r05_set_primary_active_expression(
+  struct r05_node *begin, struct r05_node *end
+) {
+  s_arg_begin = begin;
+  s_arg_end = end;
+}
+
 
 static void print_indent(int level) {
   enum { cPERIOD = 4 };

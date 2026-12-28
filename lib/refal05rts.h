@@ -311,10 +311,14 @@ void r05_alloc_chars(const char buffer[], size_t len);
 void r05_alloc_tevar(struct r05_node **sample);
 void r05_alloc_string(const char *string);
 
-/* Сохранение и восстановление контекста */
+/* Поддержка условий и блоков */
 
 void r05_push_context(struct r05_node *vars[], size_t nvars);
 void r05_pop_context(struct r05_node *vars[], size_t nvars);
+
+void r05_set_primary_active_expression(
+  struct r05_node *begin, struct r05_node *end
+);
 
 
 void r05_enum_function_code(struct r05_node *begin, struct r05_node *end);
